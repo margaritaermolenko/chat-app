@@ -29,7 +29,7 @@ A full-stack chat application built with **Node.js/Express**, **PostgreSQL**, an
 
 Clone the repository:
 ```bash
-git clone https://github.com/yourusername/java-rush-chat.git
+git clone https://github.com/margaritaermolenko/java-rush-chat.git
 cd java-rush-chat
 ```
 
