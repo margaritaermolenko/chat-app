@@ -29,8 +29,8 @@ A full-stack chat application built with **Node.js/Express**, **PostgreSQL**, an
 
 Clone the repository:
 ```bash
-git clone https://github.com/yourusername/java-rush-chat.git
-cd java-rush-chat
+git clone https://github.com/margaritaermolenko/chat-app.git
+cd chat-app
 ```
 
 Install backend dependencies:
@@ -43,12 +43,13 @@ Create a `.env` file inside `backend/`:
 
 ```env
 PORT=3001
-DB_USER=postgres
-DB_PASSWORD=postgres
-DB_NAME=chat_db
-DB_HOST=localhost
+
+DB_HOST=db
 DB_PORT=5432
-AVATAR_UPLOAD_PATH=uploads
+DB_NAME=javarush
+DB_USER=postgres
+DB_PASSWORD=3456qres 
+BASE_URL=http://localhost
 ```
 
 ---
@@ -117,15 +118,17 @@ docker compose down
 
 ## 🌐 API Overview
 
-**Base URL:** `http://localhost:3001/api`
+**Base URL:** `http://localhost/api`
 
 | Method | Endpoint | Description |
 |--------|-----------|-------------|
-| `POST` | `/auth/register` | Register a new user |
-| `POST` | `/auth/login` | Authenticate user |
-| `GET`  | `/users` | Retrieve all users |
-| `POST` | `/users/avatar` | Upload/change avatar |
-| `GET`  | `/users/avatar/:id` | Retrieve user avatar |
+| `POST` | `/user` | Register a new user |
+| `PATCH` | `/user` | Upload/change avatar |
+| `GET`  | `/user` | Retrieve all users |
+| `DELETE` | `/user` | Deleting user |
+| `GET`  | `/messages` | Retrieve all messages |
+| `PATCH`  | `/messages/:uuid` | Change message|
+| `DELETE`  | `/messages/:uuid` | Delete message |
 
 > Exact routes may vary based on backend logic in `src/index.ts`.
 
@@ -138,9 +141,3 @@ docker compose down
 | `npm run build` | Compile TypeScript to `dist/` |
 | `npm run start` | Build and start server |
 | `npm test` | Placeholder test script |
-
----
-
-## 🧾 License
-
-ISC © 2025 — Java Rush Chat Contributors
